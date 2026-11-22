@@ -13,7 +13,7 @@ One step per prompt. Each step: plan → implement → from-scratch build of eve
 - [x] **Step 3 — Quaternions.** `quat.hpp`. Tests (identities over random rotations).
 - [x] **Step 4 — Matrices & projections.** `mat.hpp`, `projection.hpp`. Tests.
 - [x] **Step 5 — Transforms.** `transform.hpp`. Tests (composition against matrices).
-- [ ] **Step 6 — Benchmarks & docs.** Micro-benchmarks, README.
+- [x] **Step 6 — Benchmarks & docs.** Micro-benchmarks, README.
 
 ## Later
 - ByteRender: replace `samples/common/sample_math.hpp` with ByteMath (a ByteRender roadmap step)
