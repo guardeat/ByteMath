@@ -27,6 +27,8 @@ add_library(bytee_math INTERFACE)
 add_library(bytee::math ALIAS bytee_math)
 target_include_directories(bytee_math INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 target_compile_features(bytee_math INTERFACE cxx_std_23)
+# <windows.h> min / max macros would break math::min / math::max.
+target_compile_definitions(bytee_math INTERFACE $<$<PLATFORM_ID:Windows>:NOMINMAX>)
 if(BYTEE_MATH_ASSERTS STREQUAL "ON")
     target_compile_definitions(bytee_math INTERFACE BYTEE_MATH_ENABLE_ASSERTS)
 elseif(BYTEE_MATH_ASSERTS STREQUAL "OFF")

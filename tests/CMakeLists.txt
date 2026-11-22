@@ -4,6 +4,8 @@ add_executable(bytee_math_tests
     main.cpp
     test_config.cpp
     test_config_disabled.cpp
+    test_mat.cpp
+    test_projection.cpp
     test_quat.cpp
     test_scalar.cpp
     test_vec.cpp
@@ -31,3 +33,7 @@ bytee_math_add_death_test(bytee_math_normalize_zero death/normalize_zero.cpp
     "condition: size > 0.0f.*message:   normalize: zero-length vector")
 bytee_math_add_death_test(bytee_math_index_out_of_range death/index_out_of_range.cpp
     "condition: index < 3.*message:   Vec3 index out of range")
+bytee_math_add_death_test(bytee_math_singular_inverse death/singular_inverse.cpp
+    "condition: det != 0.0f.*message:   inverse: singular matrix")
+bytee_math_add_death_test(bytee_math_look_rotation_parallel death/look_rotation_parallel.cpp
+    "message:   look_rotation: up is parallel to forward")

@@ -11,7 +11,7 @@ One step per prompt. Each step: plan → implement → from-scratch build of eve
   with `BYTEE_MATH_ASSERT`, death-test harness.
 - [x] **Step 2 — Scalars & vectors.** `scalar.hpp`, `vec.hpp`. Tests.
 - [x] **Step 3 — Quaternions.** `quat.hpp`. Tests (identities over random rotations).
-- [ ] **Step 4 — Matrices & projections.** `mat.hpp`, `projection.hpp`. Tests.
+- [x] **Step 4 — Matrices & projections.** `mat.hpp`, `projection.hpp`. Tests.
 - [ ] **Step 5 — Transforms.** `transform.hpp`. Tests (composition against matrices).
 - [ ] **Step 6 — Benchmarks & docs.** Micro-benchmarks, README.
 

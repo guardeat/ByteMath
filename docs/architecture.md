@@ -100,9 +100,9 @@ determinant), `try_inverse` (`std::optional`), `transform_point` / `transform_ve
   negative X scale), `approx_equal`.
 
 ### Projections
-`look_to(eye, forward, up)`, `look_at(eye, target, up)`, `perspective_reverse_z(fov_y, aspect, near)` (infinite far
-plane), `perspective_reverse_z(fov_y, aspect, near, far)`, `orthographic_reverse_z(left, right, bottom, top, near,
-far)`.
+`look_to(eye, forward, up)`, `look_at(eye, target, up)`, `perspective_reverse_z(fov_y, aspect, z_near)` (infinite
+far plane), `perspective_reverse_z(fov_y, aspect, z_near, z_far)`, `orthographic_reverse_z(left, right, bottom, top,
+z_near, z_far)`. The planes are `z_near` / `z_far` because `<windows.h>` defines `near` and `far` as macros.
 
 ## 6. Errors and preconditions
 - `BYTEE_MATH_ASSERT(condition, "message")` reports the condition, message and source location, then aborts. On
@@ -112,6 +112,8 @@ far)`.
   inputs, invalid projection parameters. Unit-length inputs are documented but not asserted (too costly to check
   everywhere, and slightly-off inputs are normal after accumulation).
 - In constant evaluation a failing assert is a compile error.
+- `bytee::math` defines `NOMINMAX` for its users on Windows: `<windows.h>`'s `min` / `max` macros would break
+  `math::min` / `math::max`.
 
 ## 7. Build and testing
 - CMake INTERFACE target `bytee::math`; presets `debug`, `release` (LTO), `asan` (ASan + UBSan), `tsan`.
