@@ -4,6 +4,7 @@ add_executable(bytee_math_tests
     main.cpp
     test_config.cpp
     test_config_disabled.cpp
+    test_quat.cpp
     test_scalar.cpp
     test_vec.cpp
 )

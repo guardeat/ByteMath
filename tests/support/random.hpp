@@ -2,6 +2,7 @@
 
 // Deterministic random inputs for identity tests (fixed seed: failures reproduce).
 
+#include <bytee/math/quat.hpp>
 #include <bytee/math/vec.hpp>
 
 #include <cstdint>
@@ -37,6 +38,17 @@ public:
             const float size_squared = math::length_squared(v);
             if (size_squared > 1e-4f && size_squared <= 1.0f) {
                 return v / std::sqrt(size_squared);
+            }
+        }
+    }
+
+    // Uniformly distributed rotation (normalized 4D Gaussian).
+    math::Quat rotation() {
+        std::normal_distribution<float> normal;
+        for (;;) {
+            const math::Quat q{normal(engine_), normal(engine_), normal(engine_), normal(engine_)};
+            if (math::length_squared(q) > 1e-4f) {
+                return math::normalize(q);
             }
         }
     }

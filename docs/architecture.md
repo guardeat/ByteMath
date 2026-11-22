@@ -75,7 +75,7 @@ any unit vector perpendicular to the input), `angle_between`, swizzles `xy()` / 
   `conjugate`, `inverse` (any non-zero quaternion; for unit ones it equals `conjugate`).
 - Construction: `from_axis_angle(axis, angle)`, `from_rotation_vector(v)` (exp: direction = axis, length = angle),
   `from_to(from, to)` (shortest rotation between unit vectors, including opposite ones), `look_rotation(forward, up)`
-  (maps -Z to `forward`, +Y toward `up`).
+  (maps -Z to `forward`, +Y toward `up`; in `mat.hpp`, since it builds a rotation matrix).
 - Inspection: `to_axis_angle(q)`, `to_rotation_vector(q)` (log, shortest path, `|v| <= pi`), `angle_between(a, b)`,
   `swing_twist(q, axis)` → `{swing, twist}` with `q == swing * twist` and `twist` about `axis`.
 - Interpolation: `nlerp(a, b, t)` (fast, shortest path — the default for blending), `slerp(a, b, t)` (constant

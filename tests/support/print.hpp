@@ -2,6 +2,7 @@
 
 // doctest printing of ByteMath types, so failed checks show the values.
 
+#include <bytee/math/quat.hpp>
 #include <bytee/math/vec.hpp>
 
 #include <doctest/doctest.h>
@@ -34,4 +35,8 @@ struct doctest::StringMaker<bytee::math::Vec3> {
 template <>
 struct doctest::StringMaker<bytee::math::Vec4> {
     static doctest::String convert(const bytee::math::Vec4& v) { return bytee::tests::join({v.x, v.y, v.z, v.w}); }
+};
+template <>
+struct doctest::StringMaker<bytee::math::Quat> {
+    static doctest::String convert(const bytee::math::Quat& q) { return bytee::tests::join({q.x, q.y, q.z, q.w}); }
 };

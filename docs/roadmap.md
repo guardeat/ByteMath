@@ -10,7 +10,7 @@ One step per prompt. Each step: plan → implement → from-scratch build of eve
   warnings as errors, LTO, sanitizers, `.clang-format` + `format` / `format_check`, doctest harness, `config.hpp`
   with `BYTEE_MATH_ASSERT`, death-test harness.
 - [x] **Step 2 — Scalars & vectors.** `scalar.hpp`, `vec.hpp`. Tests.
-- [ ] **Step 3 — Quaternions.** `quat.hpp`. Tests (identities over random rotations).
+- [x] **Step 3 — Quaternions.** `quat.hpp`. Tests (identities over random rotations).
 - [ ] **Step 4 — Matrices & projections.** `mat.hpp`, `projection.hpp`. Tests.
 - [ ] **Step 5 — Transforms.** `transform.hpp`. Tests (composition against matrices).
 - [ ] **Step 6 — Benchmarks & docs.** Micro-benchmarks, README.
