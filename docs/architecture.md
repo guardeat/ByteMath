@@ -42,7 +42,8 @@ Each header includes only the ones before it (`config` ← `scalar` ← `vec` �
 | Depth | Reverse-Z in [0, 1]: depth 1 at the near plane, 0 at the far plane (or infinity). Clear to 0, test GREATER. |
 | Clip space | Y up. Vulkan's flipped Y is the RHI's business (ByteRender flips the viewport). |
 
-These match ByteRender's sample math (`samples/common/sample_math.hpp`), which ByteMath replaces.
+These match ByteRender's conventions, so matrices built with ByteMath can be handed to it unchanged. ByteRender itself
+does not depend on ByteMath.
 
 ## 4. Types
 All types are aggregates, trivially copyable, standard layout, with exact sizes (static_asserted):

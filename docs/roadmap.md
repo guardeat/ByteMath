@@ -16,7 +16,6 @@ One step per prompt. Each step: plan → implement → from-scratch build of eve
 - [x] **Step 6 — Benchmarks & docs.** Micro-benchmarks, README.
 
 ## Later
-- ByteRender: replace `samples/common/sample_math.hpp` with ByteMath (a ByteRender roadmap step)
 - Euler angles (explicit rotation order), `Mat3` / `Mat4` decomposition with shear
 - SIMD (`Quat` / `Mat4` products) — only if benchmarks show a win; layouts stay
 - Batch (SoA) helpers for ByteAnimation
