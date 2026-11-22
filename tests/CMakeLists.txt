@@ -8,6 +8,7 @@ add_executable(bytee_math_tests
     test_projection.cpp
     test_quat.cpp
     test_scalar.cpp
+    test_transform.cpp
     test_vec.cpp
 )
 target_include_directories(bytee_math_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")

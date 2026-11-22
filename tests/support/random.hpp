@@ -3,6 +3,7 @@
 // Deterministic random inputs for identity tests (fixed seed: failures reproduce).
 
 #include <bytee/math/quat.hpp>
+#include <bytee/math/transform.hpp>
 #include <bytee/math/vec.hpp>
 
 #include <cstdint>
@@ -51,6 +52,14 @@ public:
                 return math::normalize(q);
             }
         }
+    }
+
+    // Random translation and rotation; uniform scale in [0.5, 2) unless `non_uniform`.
+    math::Transform transform(bool non_uniform = false) {
+        const float s = uniform(0.5f, 2.0f);
+        const math::Vec3 scale = non_uniform ? math::Vec3{uniform(0.5f, 2.0f), uniform(0.5f, 2.0f), uniform(0.5f, 2.0f)}
+                                             : math::Vec3{s, s, s};
+        return {vec3(), rotation(), scale};
     }
 };
 

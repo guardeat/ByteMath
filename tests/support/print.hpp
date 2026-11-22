@@ -4,6 +4,7 @@
 
 #include <bytee/math/mat.hpp>
 #include <bytee/math/quat.hpp>
+#include <bytee/math/transform.hpp>
 #include <bytee/math/vec.hpp>
 
 #include <doctest/doctest.h>
@@ -53,5 +54,12 @@ struct doctest::StringMaker<bytee::math::Mat4> {
     static doctest::String convert(const bytee::math::Mat4& m) {
         const auto& [a, b, c, d] = m.columns;
         return bytee::tests::join({a.x, a.y, a.z, a.w, b.x, b.y, b.z, b.w, c.x, c.y, c.z, c.w, d.x, d.y, d.z, d.w});
+    }
+};
+template <>
+struct doctest::StringMaker<bytee::math::Transform> {
+    static doctest::String convert(const bytee::math::Transform& t) {
+        return doctest::String("{translation ") + doctest::toString(t.translation) + ", rotation " +
+               doctest::toString(t.rotation) + ", scale " + doctest::toString(t.scale) + "}";
     }
 };
