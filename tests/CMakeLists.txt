@@ -4,6 +4,8 @@ add_executable(bytee_math_tests
     main.cpp
     test_config.cpp
     test_config_disabled.cpp
+    test_scalar.cpp
+    test_vec.cpp
 )
 target_include_directories(bytee_math_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(bytee_math_tests PRIVATE bytee::math bytee_math_doctest)
@@ -24,3 +26,7 @@ endfunction()
 
 bytee_math_add_death_test(bytee_math_assert_failure death/assert_failure.cpp
     "tests[/\\\\]death[/\\\\]assert_failure.cpp:7: in '[^']*main[^']*'.*condition: index < 4.*message:   index out of range")
+bytee_math_add_death_test(bytee_math_normalize_zero death/normalize_zero.cpp
+    "condition: size > 0.0f.*message:   normalize: zero-length vector")
+bytee_math_add_death_test(bytee_math_index_out_of_range death/index_out_of_range.cpp
+    "condition: index < 3.*message:   Vec3 index out of range")
