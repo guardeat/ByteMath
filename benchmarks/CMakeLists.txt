@@ -1,0 +1,3 @@
+add_executable(bytee_math_benchmarks main.cpp)
+target_link_libraries(bytee_math_benchmarks PRIVATE bytee::math)
+bytee_math_configure_target(bytee_math_benchmarks)

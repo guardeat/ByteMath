@@ -6,7 +6,7 @@ One step per prompt. Each step: plan → implement → from-scratch build of eve
 - [x] **Step 0 — Rules & design.** `CLAUDE.md`, `docs/architecture.md`, `docs/roadmap.md`. Decisions: header-only,
   C++23, `float` only, aggregates with identity defaults, ByteRender's conventions (right-handed, Y-up,
   column-major, reverse-Z).
-- [ ] **Step 1 — Build system.** CMake (INTERFACE target `bytee::math`), presets (debug / release / asan / tsan),
+- [x] **Step 1 — Build system.** CMake (INTERFACE target `bytee::math`), presets (debug / release / asan / tsan),
   warnings as errors, LTO, sanitizers, `.clang-format` + `format` / `format_check`, doctest harness, `config.hpp`
   with `BYTEE_MATH_ASSERT`, death-test harness.
 - [ ] **Step 2 — Scalars & vectors.** `scalar.hpp`, `vec.hpp`. Tests.
