@@ -25,7 +25,7 @@ struct Vec2 {
         return index == 0 ? x : y;
     }
 
-    friend constexpr bool operator==(const Vec2&, const Vec2&) = default;
+    [[nodiscard]] friend constexpr bool operator==(const Vec2&, const Vec2&) = default;
 };
 
 struct Vec3 {
@@ -44,7 +44,7 @@ struct Vec3 {
 
     [[nodiscard]] constexpr Vec2 xy() const noexcept { return {x, y}; }
 
-    friend constexpr bool operator==(const Vec3&, const Vec3&) = default;
+    [[nodiscard]] friend constexpr bool operator==(const Vec3&, const Vec3&) = default;
 };
 
 struct Vec4 {
@@ -65,7 +65,7 @@ struct Vec4 {
     [[nodiscard]] constexpr Vec2 xy() const noexcept { return {x, y}; }
     [[nodiscard]] constexpr Vec3 xyz() const noexcept { return {x, y, z}; }
 
-    friend constexpr bool operator==(const Vec4&, const Vec4&) = default;
+    [[nodiscard]] friend constexpr bool operator==(const Vec4&, const Vec4&) = default;
 };
 
 static_assert(sizeof(Vec2) == 8 && sizeof(Vec3) == 12 && sizeof(Vec4) == 16);
@@ -226,7 +226,7 @@ template <Vector Vector_>
     return size > min_length ? v * (1.0f / size) : fallback;
 }
 
-// A unit vector perpendicular to `v` (not zero; asserted). Continuous except where `v` changes its dominant axis.
+// A unit vector perpendicular to `v` (not zero; asserted). Continuous except where |v.x| and |v.z| swap order.
 [[nodiscard]] inline Vec3 perpendicular(Vec3 v) noexcept {
     const Vec3 other = abs(v.x) > abs(v.z) ? Vec3{-v.y, v.x, 0.0f} : Vec3{0.0f, -v.z, v.y};
     return normalize(other);

@@ -21,7 +21,7 @@ struct Quat {
     // The vector part.
     [[nodiscard]] constexpr Vec3 xyz() const noexcept { return {x, y, z}; }
 
-    friend constexpr bool operator==(const Quat&, const Quat&) = default;
+    [[nodiscard]] friend constexpr bool operator==(const Quat&, const Quat&) = default;
 };
 
 static_assert(sizeof(Quat) == 16);
@@ -130,14 +130,19 @@ constexpr Quat& operator*=(Quat& a, Quat b) noexcept {
 // The shortest rotation taking unit vector `from` to unit vector `to`. Opposite vectors rotate by pi about
 // `perpendicular(from)`.
 [[nodiscard]] inline Quat from_to(Vec3 from, Vec3 to) noexcept {
-    const float cosine = dot(from, to);
-    if (cosine < -1.0f + 1e-6f) {
+    // Half-angle trick: (cross(from, to), 1 + cos) normalized is the rotation by the angle between the vectors. Both
+    // parts come from the sum `from + to`, which stays exact for nearly opposite vectors, where `1 + dot(from, to)`
+    // and the cross product cancel catastrophically: cross(from, to) == cross(from, sum) and
+    // 1 + dot(from, to) == |sum|^2 / 2 for unit vectors.
+    const Vec3 sum = from + to;
+    const float w = 0.5f * dot(sum, sum);
+    if (w < 1e-12f) {
+        // Opposite within ~1e-6 radians: any perpendicular axis gives a shortest rotation.
         const Vec3 axis = perpendicular(from);
         return {axis.x, axis.y, axis.z, 0.0f};
     }
-    // Half-angle trick: (cross, 1 + cos) normalized is the rotation by the angle between the vectors.
-    const Vec3 c = cross(from, to);
-    return normalize(Quat{c.x, c.y, c.z, 1.0f + cosine});
+    const Vec3 c = cross(from, sum);
+    return normalize(Quat{c.x, c.y, c.z, w});
 }
 
 // Inspection ---------------------------------------------------------------------------------------------------------
@@ -168,8 +173,12 @@ constexpr Quat& operator*=(Quat& a, Quat b) noexcept {
 
 // The angle in [0, pi] of the shortest rotation between unit `a` and `b`.
 [[nodiscard]] inline float angle_between(Quat a, Quat b) noexcept {
-    const float cosine = min(abs(dot(a, b)), 1.0f);
-    return 2.0f * std::acos(cosine);
+    if (dot(a, b) < 0.0f) {
+        b = -b;
+    }
+    // With half-angle h between the unit 4D vectors, |a - b| = 2 sin(h / 2) and |a + b| = 2 cos(h / 2); the rotation
+    // angle is 2 h. Unlike 2 acos(dot), this stays accurate for small angles (acos loses everything below ~1e-3).
+    return 4.0f * std::atan2(length(a - b), length(a + b));
 }
 
 // Splits unit `q` into `swing * twist`, where `twist` rotates about unit `twist_axis` and `swing` about an axis

@@ -37,4 +37,6 @@ bytee_math_add_death_test(bytee_math_index_out_of_range death/index_out_of_range
 bytee_math_add_death_test(bytee_math_singular_inverse death/singular_inverse.cpp
     "condition: det != 0.0f.*message:   inverse: singular matrix")
 bytee_math_add_death_test(bytee_math_look_rotation_parallel death/look_rotation_parallel.cpp
-    "message:   look_rotation: up is parallel to forward")
+    "message:   look_rotation / look_to: up is parallel to forward")
+bytee_math_add_death_test(bytee_math_look_to_parallel death/look_to_parallel.cpp
+    "message:   look_rotation / look_to: up is parallel to forward")

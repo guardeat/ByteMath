@@ -19,7 +19,7 @@ struct Transform {
     Quat rotation; // unit length
     Vec3 scale{1.0f, 1.0f, 1.0f};
 
-    friend constexpr bool operator==(const Transform&, const Transform&) = default;
+    [[nodiscard]] friend constexpr bool operator==(const Transform&, const Transform&) = default;
 };
 
 static_assert(sizeof(Transform) == 40);

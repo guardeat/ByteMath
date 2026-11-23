@@ -17,14 +17,14 @@ namespace bytee::math {
 struct Mat3 {
     std::array<Vec3, 3> columns{Vec3{1.0f, 0.0f, 0.0f}, Vec3{0.0f, 1.0f, 0.0f}, Vec3{0.0f, 0.0f, 1.0f}};
 
-    friend constexpr bool operator==(const Mat3&, const Mat3&) = default;
+    [[nodiscard]] friend constexpr bool operator==(const Mat3&, const Mat3&) = default;
 };
 
 struct Mat4 {
     std::array<Vec4, 4> columns{Vec4{1.0f, 0.0f, 0.0f, 0.0f}, Vec4{0.0f, 1.0f, 0.0f, 0.0f},
                                 Vec4{0.0f, 0.0f, 1.0f, 0.0f}, Vec4{0.0f, 0.0f, 0.0f, 1.0f}};
 
-    friend constexpr bool operator==(const Mat4&, const Mat4&) = default;
+    [[nodiscard]] friend constexpr bool operator==(const Mat4&, const Mat4&) = default;
 };
 
 static_assert(sizeof(Mat3) == 36 && sizeof(Mat4) == 64);
@@ -119,6 +119,10 @@ struct Mat4Parts {
     return p;
 }
 
+[[nodiscard]] constexpr float determinant(const Mat4Parts& p) noexcept {
+    return dot(p.s, p.v) + dot(p.t, p.u);
+}
+
 [[nodiscard]] constexpr Mat3 inverse_with_determinant(const Mat3& m, float det) noexcept {
     const auto& [a, b, c] = m.columns;
     const float scale = 1.0f / det;
@@ -144,8 +148,7 @@ struct Mat4Parts {
 } // namespace detail
 
 [[nodiscard]] constexpr float determinant(const Mat4& m) noexcept {
-    const detail::Mat4Parts p = detail::mat4_parts(m);
-    return dot(p.s, p.v) + dot(p.t, p.u);
+    return detail::determinant(detail::mat4_parts(m));
 }
 
 // The inverse of `m`; its determinant is not zero (asserted). Use try_inverse when it may be.
@@ -158,7 +161,7 @@ struct Mat4Parts {
 // The inverse of `m`; its determinant is not zero (asserted). Use try_inverse when it may be.
 [[nodiscard]] constexpr Mat4 inverse(const Mat4& m) noexcept {
     const detail::Mat4Parts p = detail::mat4_parts(m);
-    const float det = dot(p.s, p.v) + dot(p.t, p.u);
+    const float det = detail::determinant(p);
     BYTEE_MATH_ASSERT(det != 0.0f, "inverse: singular matrix");
     return detail::inverse_with_parts(p, det);
 }
@@ -175,7 +178,7 @@ struct Mat4Parts {
 // The inverse of `m`, or nothing when |determinant| <= `min_determinant` (default: exactly zero).
 [[nodiscard]] constexpr std::optional<Mat4> try_inverse(const Mat4& m, float min_determinant = 0.0f) noexcept {
     const detail::Mat4Parts p = detail::mat4_parts(m);
-    const float det = dot(p.s, p.v) + dot(p.t, p.u);
+    const float det = detail::determinant(p);
     if (abs(det) <= min_determinant) {
         return std::nullopt;
     }
@@ -249,15 +252,25 @@ struct Mat4Parts {
     return normalize(q);
 }
 
-// The rotation mapping -Z to `forward` and +Y as close to `up` as possible (the camera / object convention).
-// `forward` is not zero and not parallel to `up` (asserted); neither needs unit length.
-[[nodiscard]] inline Quat look_rotation(Vec3 forward, Vec3 up = axis::y) noexcept {
+namespace detail {
+
+// The rotation matrix shared by look_rotation and look_to: columns right, up, -forward (it maps -Z to `forward` and
+// +Y as close to `up` as possible). `forward` is not zero and not parallel to `up` (asserted).
+[[nodiscard]] inline Mat3 look_basis(Vec3 forward, Vec3 up) noexcept {
     const Vec3 f = normalize(forward);
     const Vec3 side = cross(f, up);
     const float side_length = length(side);
-    BYTEE_MATH_ASSERT(side_length > 1e-6f * length(up), "look_rotation: up is parallel to forward");
+    BYTEE_MATH_ASSERT(side_length > 1e-6f * length(up), "look_rotation / look_to: up is parallel to forward");
     const Vec3 right = side * (1.0f / side_length);
-    return to_quat(Mat3{{right, cross(right, f), -f}});
+    return {{right, cross(right, f), -f}};
+}
+
+} // namespace detail
+
+// The rotation mapping -Z to `forward` and +Y as close to `up` as possible (the camera / object convention).
+// `forward` is not zero and not parallel to `up` (asserted); neither needs unit length.
+[[nodiscard]] inline Quat look_rotation(Vec3 forward, Vec3 up = axis::y) noexcept {
+    return to_quat(detail::look_basis(forward, up));
 }
 
 // The 16 floats in memory order (column-major), e.g. for push constants.

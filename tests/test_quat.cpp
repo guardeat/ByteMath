@@ -100,6 +100,21 @@ TEST_CASE("from_to rotates one direction onto another, including opposite ones")
     }
 }
 
+TEST_CASE("from_to stays accurate for nearly opposite directions") {
+    // 1 + dot(from, to) cancels catastrophically here; the rotation must still land on `to`.
+    bytee::tests::Random random;
+    const float offsets[] = {1e-2f, 3e-3f, 1e-3f, 1e-4f, 1e-5f, 1e-6f, 1e-7f};
+    for (const float offset : offsets) {
+        for (int i = 0; i < 200; ++i) {
+            const Vec3 from = random.unit_vec3();
+            const Vec3 to = math::from_axis_angle(math::perpendicular(from), math::k_pi - offset) * from;
+            const Quat q = math::from_to(from, to);
+            CHECK(math::length(q) == doctest::Approx(1.0f));
+            CHECK(math::approx_equal(q * from, to, 1e-5f));
+        }
+    }
+}
+
 TEST_CASE("angle_between measures the shortest rotation between two orientations") {
     const Quat a = math::from_axis_angle(math::axis::z, 0.3f);
     const Quat b = math::from_axis_angle(math::axis::z, 1.0f);
@@ -107,6 +122,14 @@ TEST_CASE("angle_between measures the shortest rotation between two orientations
     CHECK(math::angle_between(a, -b) == doctest::Approx(0.7f));
     CHECK(math::angle_between(Quat{}, math::from_axis_angle(math::axis::x, 1.5f * math::k_pi)) ==
           doctest::Approx(0.5f * math::k_pi));
+    CHECK(math::angle_between(a, a) == 0.0f);
+    // Small angles stay accurate (an acos of the dot product rounds everything below ~1e-3 radians).
+    const float small_angles[] = {1e-3f, 1e-4f, 1e-5f};
+    for (const float angle : small_angles) {
+        const Quat c = math::from_axis_angle(Vec3{0.6f, 0.0f, 0.8f}, angle) * b;
+        CHECK(math::angle_between(b, c) == doctest::Approx(angle).epsilon(1e-2));
+        CHECK(math::angle_between(b, -c) == doctest::Approx(angle).epsilon(1e-2));
+    }
 }
 
 TEST_CASE("swing_twist splits a rotation into a perpendicular swing and a twist about the axis") {

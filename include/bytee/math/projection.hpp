@@ -16,15 +16,12 @@ namespace bytee::math {
 // View matrix of a camera at `eye` looking along `forward`, with +Y as close to `up` as possible. `forward` is not
 // zero and not parallel to `up` (asserted); neither needs unit length.
 [[nodiscard]] inline Mat4 look_to(Vec3 eye, Vec3 forward, Vec3 up = axis::y) noexcept {
-    const Vec3 f = normalize(forward);
-    const Vec3 side = cross(f, up);
-    const float side_length = length(side);
-    BYTEE_MATH_ASSERT(side_length > 1e-6f * length(up), "look_to: up is parallel to forward");
-    const Vec3 right = side * (1.0f / side_length);
-    const Vec3 camera_up = cross(right, f);
-    // Rows: right, camera_up, -forward (the inverse of the camera's rotation), then the rotated -eye.
-    return {{Vec4{right.x, camera_up.x, -f.x, 0.0f}, Vec4{right.y, camera_up.y, -f.y, 0.0f},
-             Vec4{right.z, camera_up.z, -f.z, 0.0f}, Vec4{-dot(right, eye), -dot(camera_up, eye), dot(f, eye), 1.0f}}};
+    const Mat3 basis = detail::look_basis(forward, up);
+    const auto& [right, camera_up, back] = basis.columns;
+    // Rows: right, camera_up, back (the inverse of the camera's rotation), then the rotated -eye.
+    return {{Vec4{right.x, camera_up.x, back.x, 0.0f}, Vec4{right.y, camera_up.y, back.y, 0.0f},
+             Vec4{right.z, camera_up.z, back.z, 0.0f},
+             Vec4{-dot(right, eye), -dot(camera_up, eye), -dot(back, eye), 1.0f}}};
 }
 
 // View matrix of a camera at `eye` looking at `target` (not at `eye`; asserted through look_to).
