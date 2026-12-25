@@ -74,7 +74,12 @@ Details: [`docs/architecture.md`](docs/architecture.md) §3.
 
 ## Use
 ```cmake
-add_subdirectory(ByteMath)        # or FetchContent
+include(FetchContent)
+FetchContent_Declare(ByteMath
+    GIT_REPOSITORY https://github.com/guardeat/ByteMath.git
+    GIT_TAG main   # better: pin a commit
+)
+FetchContent_MakeAvailable(ByteMath)        # or add_subdirectory(ByteMath)
 target_link_libraries(my_game PRIVATE bytee::math)
 ```
 `BYTEE_MATH_ASSERTS` = `AUTO` (Debug only, default), `ON` or `OFF`. On Windows the target defines `NOMINMAX`.
