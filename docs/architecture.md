@@ -1,7 +1,7 @@
 # ByteMath — Architecture
 
 ## 1. Goals
-- **The math every ByteEngine library shares**: ByteRender (cameras, projections), BECS users (positions,
+- **The math every ByteEngine library shares**: ByteRender (cameras, projections), ByteECS users (positions,
   velocities), ByteAnimation (quaternions, transforms, blending). One set of types, one set of conventions.
 - **Easy to use correctly**: plain aggregates, defaults that mean "nothing" (zero / identity), free functions with
   names that say what they do, every precondition written down and asserted in Debug.

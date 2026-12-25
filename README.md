@@ -1,6 +1,6 @@
 # ByteMath
 
-Header-only 3D math for the ByteEngine family ([ByteRender](https://github.com/guardeat/ByteRender), BECS,
+Header-only 3D math for the ByteEngine family ([ByteRender](https://github.com/guardeat/ByteRender), ByteECS,
 ByteAnimation) in C++23: vectors, quaternions, matrices, transforms and projections, namespace `bytee::math`. No
 dependencies.
 

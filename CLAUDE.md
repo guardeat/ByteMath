@@ -1,6 +1,6 @@
 # ByteMath — Project Rules
 
-ByteMath is a small, header-only 3D math library in C++23 for the ByteEngine family (ByteRender, BECS,
+ByteMath is a small, header-only 3D math library in C++23 for the ByteEngine family (ByteRender, ByteECS,
 ByteAnimation): vectors, quaternions, matrices, transforms and projections, namespace `bytee::math`. It is
 standalone: no dependencies. **Correctness, readability and performance, in that order — none optional.**
 
